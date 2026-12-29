@@ -1,4 +1,4 @@
-name: Compilar MisGastos
+name: Compilar MisGastos 2.0
 
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extraer proyecto
-        run: unzip -o Mis_gastos_widget_Android.zip -d proyecto
+        run: unzip -o Mis_gastos_v2.zip -d proyecto
 
       - uses: actions/setup-java@v4
         with:
@@ -34,6 +34,6 @@ jobs:
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
-          name: MisGastos-APK
+          name: MisGastos-V2-APK
           path: proyecto/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
